@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小小领航员 · 暑假成长计划</title>
+  <style>
+    :root{--ink:#243247;--muted:#68758a;--paper:#fffdf8;--cream:#f7f1e6;--orange:#f28b50;--orange2:#ffbd73;--green:#65a889;--blue:#6d9fc7;--purple:#8e81b8;--line:#e8dfd2;--shadow:0 18px 50px rgba(54,45,35,.10)}
+    *{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:linear-gradient(140deg,#fff9ed,#f2f7f1 55%,#eef5fb);min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#e7c596 1px,transparent 1px);background-size:24px 24px}
+    .shell{max-width:1180px;margin:auto;padding:36px 20px 80px;position:relative}.hero{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:28px}.eyebrow{color:var(--orange);font-weight:800;letter-spacing:.16em;font-size:13px}.hero h1{font-family:Georgia,"STKaiti",serif;font-size:clamp(34px,5vw,62px);line-height:1.08;margin:10px 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.8}.badge{background:var(--ink);color:white;padding:14px 18px;border-radius:18px;white-space:nowrap;box-shadow:var(--shadow)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}.step{padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.65);border-radius:18px;color:var(--muted);font-weight:700}.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cream);margin-right:8px}.step.active{background:var(--ink);color:white}.step.active b{background:var(--orange)}
+    .card{background:rgba(255,253,248,.94);border:1px solid rgba(232,223,210,.9);border-radius:28px;padding:clamp(20px,4vw,40px);box-shadow:var(--shadow);margin-top:18px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.section-title h2{margin:0;font-size:25px}.section-title span{color:var(--muted);font-size:14px}
+    .question{padding:24px 0;border-top:1px dashed var(--line)}.question:first-of-type{border-top:0}.question h3{font-size:17px;margin:0 0 14px;line-height:1.6}.question h3 i{font-style:normal;color:var(--orange);margin-right:8px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice input{position:absolute;opacity:0}.choice span{display:block;height:100%;padding:15px;border:1.5px solid var(--line);border-radius:15px;background:white;cursor:pointer;line-height:1.55;font-size:14px;transition:.18s}.choice input:checked+span{border-color:var(--orange);background:#fff3e8;box-shadow:0 0 0 3px rgba(242,139,80,.12)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field label{display:block;font-weight:700;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;background:white;font:inherit;color:var(--ink)}.field textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}.task-row{display:grid;grid-template-columns:1fr 2fr .65fr .65fr 1fr 38px;gap:9px;margin-bottom:9px;align-items:center}.task-row input,.task-row select{min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px;background:white}.remove{border:0;background:#f8e6e1;color:#b84f38;border-radius:10px;width:36px;height:36px;cursor:pointer}.btnbar{display:flex;gap:10px;justify-content:flex-end;margin-top:25px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:13px 20px;font-weight:800;cursor:pointer;font:inherit}.primary{background:var(--orange);color:white;box-shadow:0 8px 18px rgba(242,139,80,.25)}.secondary{background:var(--ink);color:white}.ghost{background:var(--cream);color:var(--ink)}.toggle{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:white}.toggle input{width:20px;height:20px}.sheet-list{display:flex;gap:9px;overflow:auto;margin-bottom:20px;padding-bottom:5px}.sheet-chip{min-width:145px;padding:13px;border-radius:14px;background:#eef6f0;border:1px solid #cfe3d6;font-weight:700;cursor:pointer;color:var(--ink);text-align:left}.sheet-chip.active{background:var(--ink);border-color:var(--ink);color:white}.sheet-chip small{display:block;color:inherit;opacity:.7;font-weight:400;margin-top:5px}.preview-title{margin:8px 0 14px}
+    .profile{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.trait{border-radius:18px;padding:18px;background:white;border:1px solid var(--line)}.trait small{color:var(--muted)}.trait strong{display:block;margin-top:7px;font-size:17px}.insight{margin-top:18px;padding:18px;border-radius:18px;background:#eef6f0;line-height:1.8}.schedule-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px}table{border-collapse:collapse;width:100%;min-width:870px;background:white}th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px;text-align:left;font-size:13px}th{background:var(--ink);color:white;position:sticky;top:0}tr:last-child td{border-bottom:0}.cat-study{border-left:5px solid var(--blue)}.cat-sport{border-left:5px solid var(--green)}.cat-fun{border-left:5px solid var(--orange2)}.principles{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:18px}.principle{font-size:12px;padding:12px;border-radius:13px;background:var(--cream);line-height:1.55}.hidden{display:none!important}.note{font-size:13px;color:var(--muted);line-height:1.7}.empty{text-align:center;padding:40px;color:var(--muted)}
+    @media(max-width:800px){.hero{align-items:start;flex-direction:column}.badge{display:none}.steps,.choices,.profile,.principles,.grid,.sheet-list{grid-template-columns:1fr}.task-row{grid-template-columns:1fr 1fr}.task-row input:nth-child(2){grid-column:1/-1}.full{grid-column:auto}.shell{padding:20px 12px 50px}.card{border-radius:20px}}
+    @media print{body{background:white}.hero,.steps,#profileCard,.btnbar,.principles,.note{display:none!important}.shell{max-width:none;padding:0}.card{box-shadow:none;border:0;padding:0}#resultCard{display:block!important}.schedule-wrap{overflow:visible;border:0}table{min-width:0}th{background:#ddd!important;color:#111!important;-webkit-print-color-adjust:exact}th,td{font-size:10px;padding:6px}.section-title{margin-bottom:10px}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero"><div><div class="eyebrow">SUMMER GROWTH MAP</div><h1>小小领航员<br>暑假成长计划</h1><p>顺着孩子的节奏，把学习、运动与快乐放进每一天。</p></div><div class="badge">☀ 本地生成 · 隐私不上传</div></header>
+  <nav class="steps"><div class="step active" data-step="1"><b>1</b>了解孩子</div><div class="step" data-step="2"><b>2</b>收集事项</div><div class="step" data-step="3"><b>3</b>复制资料</div></nav>
+
+  <section class="card" id="quizCard"><div class="section-title"><h2>先认识这位小小领航员</h2><span>请选择最接近的日常表现</span></div><form id="quiz"></form><div class="btnbar"><button class="btn primary" id="toTasks">下一步：填写暑假事项 →</button></div></section>
+
+  <section class="card hidden" id="taskCard"><div class="section-title"><h2>这个暑假，要装进哪些事？</h2><span>可持续添加，不必一次填完</span></div>
+    <div class="grid"><div class="field"><label>孩子姓名 / 昵称</label><input id="childName" placeholder="例如：小宇"></div><div class="field"><label>年龄</label><input id="age" type="number" min="3" max="18" value="9"></div><div class="field"><label>暑假开始</label><input id="startDate" type="date"></div><div class="field"><label>暑假结束</label><input id="endDate" type="date"></div><div class="field"><label>通常起床时间</label><input id="wakeTime" type="time" value="07:30"></div><div class="field"><label>通常睡觉时间</label><input id="sleepTime" type="time" value="21:30"></div><div class="field full"><label>兴趣爱好</label><textarea id="interests" placeholder="例如：恐龙、画画、足球、乐高、昆虫、音乐……"></textarea></div><div class="field full"><label>电子产品与项目</label><textarea id="screens" placeholder="例如：平板看动画、电视、我的世界；家长期望每天总计不超过60分钟。留空则不生成电子产品管理表。"></textarea></div><div class="field full"><label>固定安排 / 特别说明</label><textarea id="notes" placeholder="例如：每周二、四上午游泳课；7月20—23日旅行；周日尽量不安排学习……"></textarea></div><label class="toggle full"><input id="coins" type="checkbox"><span><b>启用自律金</b><br><small>系统将根据孩子年龄、兴趣与任务自动生成赚取和兑换规则。</small></span></label></div>
+    <h3>事项清单</h3><div class="task-row note"><b>板块</b><b>事项名称</b><b>频率/周</b><b>总量</b><b>单位</b><span></span></div><div id="tasks"></div><p class="note">学习事项可填写总量和单位（如60页、10套、5本）；运动和娱乐可留空。每次时长由系统自动分配。</p><button type="button" class="btn ghost" id="addTask">＋ 添加一项</button>
+    <div class="btnbar"><button class="btn ghost" id="backQuiz">← 返回</button><button class="btn primary" id="generate">提交并生成汇总文本 →</button></div>
+  </section>
+
+  <section class="card hidden" id="resultCard"><div class="section-title"><h2>资料已整理完成</h2><span>复制后发送给计划制定者</span></div><div class="insight">下方文本包含孩子特性问卷和全部暑假事项。请完整复制，不要删改标题或字段。</div><div class="field full" style="margin-top:20px"><label>孩子暑假计划资料汇总</label><textarea id="outputText" style="min-height:520px;font-family:Consolas,'Microsoft YaHei',sans-serif;line-height:1.7" readonly></textarea></div><p class="note" id="copyStatus">资料只在当前浏览器中整理，不会自动上传。</p>
+    <div class="btnbar"><button class="btn ghost" id="edit">返回修改</button><button class="btn ghost" id="downloadText">下载文本</button><button class="btn secondary" id="copyText">复制全部文本</button></div>
+  </section>
+</main>
+<script>
+const QUESTIONS=[
+ ['周末早上，没有闹钟和人叫，孩子通常会？',['7点前自己就醒了，精神抖擞地开始玩。','睡到9点以后，需要多次催促才慢慢爬起来。','醒来时间不固定，刚醒半小时会赖床或发呆。']],
+ ['写作业或搭复杂积木时，通常能一口气专注多久？',['15分钟左右就开始分心。','大约30—45分钟，能完成一个完整小任务。','能沉浸1小时以上，被强行打断会不高兴。']],
+ ['记住一个新知识点时，最喜欢哪种方式？',['看图片、视频或画思维导图。','听讲、听故事音频，或者自己念叨。','上手模仿、做实验或用身体表演。']],
+ ['等待时没给玩具，最容易做什么？',['观察周围或窗外，并能描述细节。','编故事、哼歌、聊天或词语接龙。','玩手指、拉链或轻轻拍打节奏。']],
+ ['完成一项有点难的任务时，最常有什么反应？',['马上拿给你看，期待表扬或贴纸。','自己很满足，然后可能继续挑战。','立刻邀请朋友或家人分享快乐。']],
+ ['周末出游地点未定，哪种方式最让他兴奋？',['一起查攻略，由他决定去哪里。','描述那里好玩、新奇的项目。','叫上好朋友和家人同行。']],
+ ['字帖被水打湿弄花，第一反应是？',['愣住、眼眶发红，沮丧又不知所措。','烦躁抱怨，可能想把纸揉掉。','冷静查看，提出吹干或撕掉这页。']],
+ ['计划被打乱，需要多久投入新事情？',['会难过很久，难以转移注意力。','有感兴趣的替代方案就能较快恢复。','小失落后自己很快找到别的事。']]
+];
+const quiz=document.querySelector('#quiz');
+QUESTIONS.forEach((q,i)=>{quiz.insertAdjacentHTML('beforeend',`<div class="question"><h3><i>Q${i+1}</i>${q[0]}</h3><div class="choices">${q[1].map((x,j)=>`<label class="choice"><input type="radio" name="q${i+1}" value="${j}" required><span><b>${'ABC'[j]}.</b> ${x}</span></label>`).join('')}</div></div>`) });
+const today=new Date(), end=new Date(today); end.setDate(end.getDate()+45);
+const iso=d=>{const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+startDate.value=iso(today);endDate.value=iso(end);
+const taskBox=document.querySelector('#tasks');
+function appendTask(data={cat:'学习',name:'',freq:5,total:'',unit:''}){const row=document.createElement('div');row.className='task-row';row.innerHTML=`<select><option>学习</option><option>运动</option><option>娱乐</option></select><input placeholder="例如：阅读 / 跳绳 / 乐高" value="${data.name}"><input type="number" min="1" max="7" value="${data.freq}" title="每周次数"><input type="number" min="0" value="${data.total}" placeholder="总量"><input value="${data.unit}" placeholder="页/套/本"><button type="button" class="remove" title="删除">×</button>`;row.querySelector('select').value=data.cat;row.querySelector('.remove').onclick=()=>row.remove();taskBox.append(row)}
+[{cat:'学习',name:'暑假作业',freq:5,total:60,unit:'页'},{cat:'学习',name:'课外阅读',freq:7,total:5,unit:'本'},{cat:'运动',name:'户外运动',freq:5},{cat:'娱乐',name:'自由探索 / 游戏',freq:7}].forEach(appendTask);
+function show(id,step){['quizCard','taskCard','resultCard'].forEach(x=>document.querySelector('#'+x).classList.toggle('hidden',!id.includes(x)));document.querySelectorAll('.step').forEach((x,i)=>x.classList.toggle('active',i===step-1));scrollTo({top:0,behavior:'smooth'})}
+toTasks.onclick=e=>{e.preventDefault();if(!quiz.reportValidity())return;show(['taskCard'],2)};backQuiz.onclick=e=>{e.preventDefault();show(['quizCard'],1)};document.querySelector('#addTask').onclick=()=>appendTask();edit.onclick=()=>show(['taskCard'],2);
+function answers(){return QUESTIONS.map((_,i)=>+document.querySelector(`input[name=q${i+1}]:checked`).value)}
+function profileData(a){
+ const energy=['早起鸟型','晚起型','慢热型'][a[0]], focus=['短时专注','标准专注','长时心流'][a[1]];
+ const modes=[a[2],a[3]], counts=[0,0,0];modes.forEach(x=>counts[x]++);const mode=['视觉型','听觉型','动觉型'][counts.indexOf(Math.max(...counts))];
+ const drive1=['外部认可','自我成就','社交分享'][a[4]],drive2=['自主掌控','体验预期','同伴同行'][a[5]];
+ const emotion=['需安慰与命名情绪','需认同并设置边界','擅长问题解决'][a[6]],flex=['灵活度低','需要替代方案引导','灵活度高'][a[7]];
+ return {energy,focus,mode,drive:`${drive1}＋${drive2}`,emotion,flex};
+}
+function readTasks(){return [...taskBox.children].map(r=>({cat:r.children[0].value,name:r.children[1].value.trim(),freq:+r.children[2].value,total:+r.children[3].value||0,unit:r.children[4].value.trim()})).filter(x=>x.name)}
+function minsToTime(total){total=(total+1440)%1440;return `${String(Math.floor(total/60)).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`}
+function timeToMins(t){const [h,m]=t.split(':').map(Number);return h*60+m}
+function isInterestTask(task){const words=interests.value.split(/[，,、；;\s]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);const name=task.name.toLowerCase();return words.some(x=>name.includes(x)||x.includes(name))}
+function assignDuration(task,p){
+ const years=Math.max(3,Math.min(18,+age.value||9));
+ const focus=p.focus==='短时专注'?15:p.focus==='标准专注'?35:50;
+ let duration=task.cat==='学习'?focus:task.cat==='运动'?(years<7?30:years<12?45:60):(years<7?40:years<12?60:75);
+ if(task.cat==='学习'&&years<7)duration=Math.min(duration,15);
+ if(isInterestTask(task))duration+=task.cat==='学习'?5:15;
+ return Math.round(duration/5)*5;
+}
+function support(p,cat){if(p.emotion.includes('安慰'))return '我看到你有点为难。要先休息，还是我陪你开始第一小步？';if(p.emotion.includes('认同'))return '这确实让人烦。你想先做哪一小段？';if(p.drive.includes('自主'))return '今天这两项你想先选哪一项？';if(p.drive.includes('社交'))return '完成后要不要选一个人分享你的发现？';return cat==='学习'?'你准备怎么检验自己真的记住了？':'你想把今天的挑战定在什么程度？'}
+function standard(task,p){if(task.cat==='学习'){if(p.mode==='视觉型')return '合上资料，用图或关键词复述3点';if(p.mode==='听觉型')return '不看资料，讲出3个要点';return '用演示/操作完成，并说出做法'}if(task.cat==='运动')return `完成约${task.min}分钟，以微喘但能说话为宜`;return '投入体验，结束后说出一个最有趣发现'}
+function dailyTemplate(p,tasks){const wake=timeToMins(wakeTime.value),slow=p.energy==='慢热型'?30:p.energy==='晚起型'?20:10,start=wake+slow,study=tasks.filter(x=>x.cat==='学习'),sport=tasks.find(x=>x.cat==='运动'),fun=tasks.find(x=>x.cat==='娱乐');const first=study[0]?.name||'自主学习',second=study[1]?.name||'阅读 / 探索';const block=p.focus==='短时专注'?15:p.focus==='标准专注'?35:50;return [
+ [minsToTime(wake)+'—'+minsToTime(start),'慢苏醒：洗漱、喝水、轻音乐或看窗外','缓冲期','', '',p.energy==='慢热型'?'慢热型需要逐步唤醒，不在刚起床时安排高压力任务。':'用稳定的晨间仪式完成精力启动。'],
+ [minsToTime(start)+'—'+minsToTime(start+30),'早餐＋一起选择今天任务顺序','生活','', '',p.drive.includes('自主')?'提供有限选择，满足自主感并减少命令感。':'用轻松交流建立联结，预告今天的清晰目标。'],
+ [minsToTime(start+30)+'—'+minsToTime(start+30+block),first,'深度学习','', '',`将挑战任务放在高能时段；${p.focus==='短时专注'?'短回合配清晰终点，降低启动阻力。':p.focus==='长时心流'?'保护连续时间，结束前提前预告，避免突然打断。':'以完整小任务为单位，完成后及时反馈。'}`],
+ [minsToTime(start+30+block)+'—'+minsToTime(start+45+block),'远眺、喝水、伸展或走动','精力恢复','', '','学习与恢复交替；身体活动帮助注意力和精力重新充电。'],
+ [minsToTime(start+45+block)+'—'+minsToTime(start+45+block*2),second,'交错学习','', '',`${p.mode==='视觉型'?'用图示、进度条或思维导图整理，再合上资料复述。':p.mode==='听觉型'?'用讲述和自问自答输入，再不看资料复述。':'加入操作、演示或身体动作，再说出做法。'}交错不同内容并主动提取，避免只重复阅读。`],
+ ['12:00—14:30','午餐＋午休＋安静自由时间','生活/恢复','', '','精力而非时间是首要资源，午间恢复为下午活动蓄能。'],
+ ['15:00—16:00',sport?.name||'户外运动 / 自由玩耍','运动','', '','运动用于恢复精力和调节情绪，强度以微喘但能交流为宜。'],
+ ['16:00—17:00',fun?.name||'兴趣探索 / 自主娱乐','兴趣/娱乐','', '',isInterestTask(fun||{name:''})?'兴趣与适度挑战匹配，保留连续时间帮助进入心流。':'娱乐是恢复与自主感的来源，不作为学习后的施舍。'],
+ ['19:30—20:00','家庭分享：讲一个发现、展示一个成果','联结/检索','', '',p.drive.includes('社交')?'分享满足联结与社交驱动；讲出来也是一次检索练习。':'用描述和倾听代替评判，关注过程、策略与进步。'],
+ [minsToTime(timeToMins(sleepTime.value)-45)+'—'+sleepTime.value,'低刺激阅读、整理与睡前准备','生活','', '','降低刺激让精力逐步回落；稳定睡眠支持记忆巩固与第二天精力。']
+]}
+function selectedSheets(tasks){const names=tasks.map(x=>x.name).join('');const list=[['孩子画像与说明','始终生成'],['普通日计划模板','一张，可反复打印'],['每周任务追踪','周一至周日']];if(notes.value.trim())list.splice(1,0,['暑假安排总览','根据特别说明生成']);if(tasks.some(x=>x.total))list.push(['暑假任务进度','按总量分配并预留弹性']);if(/阅读|书|名著/.test(names))list.push(['阅读进度','记录书目、进度与输出']);if(/背诵|古诗|单词|课文|记忆/.test(names))list.push(['间隔复习','第1、3、7、14天复习']);if(tasks.some(x=>x.cat==='运动'))list.push(['运动追踪','按周记录']);if(screens.value.trim())list.push(['电子产品管理','独立记录与复盘']);if(coins.checked)list.push(['自律金兑换','按年龄与兴趣自动匹配']);return list}
+let workbook={};
+function makeWorkbook(name,p,tasks,rows){const days=Math.max(1,Math.ceil((new Date(endDate.value)-new Date(startDate.value))/86400000)+1),weeks=Math.max(1,Math.ceil(days/7)),out=[];const add=(name,description,heads,rows)=>out.push({name,description,heads,rows});
+ add('孩子画像与说明','孩子特性与计划依据',['维度','分析结果','应用建议'],[['精力节奏',p.energy,p.energy==='慢热型'?'起床后设置缓冲期':'高能时段安排挑战任务'],['专注特点',p.focus,p.focus==='短时专注'?'短回合、清晰终点':'保护连续专注并提前预告结束'],['学习通道',p.mode,'匹配输入方式，并用主动回忆检验掌握'],['动力来源',p.drive,'给选择、胜任反馈与联结机会'],['情绪支持',p.emotion,'先接纳感受，再描述问题并邀请合作'],['理论依据','精力管理、认知天性、心流、自驱型成长、亲子沟通','计划是参考而非枷锁，根据当天状态灵活调整']]);
+ if(notes.value.trim())add('暑假安排总览','根据特别说明生成',['暑假时间','固定安排与特别说明','使用提示'],[[`${startDate.value} 至 ${endDate.value}`,notes.value,'先把固定事件放入日历，再围绕它调整普通日模板；同类特殊日可复用一张模板。']]);
+ add('普通日计划模板','一张，可反复打印',['时间段','活动内容','任务类型','完成情况','用时记录','备注与心得（理论应用）'],rows);
+ add('每周任务追踪','周一至周日',['板块','具体任务','周目标','周一','周二','周三','周四','周五','周六','周日'],tasks.map(t=>[t.cat,t.name,`${t.freq}次/周`,...'□ □ □ □ □ □ □'.split(' ')]));
+ const totals=tasks.filter(t=>t.total);if(totals.length)add('暑假任务进度','按总量分配并预留弹性',['任务','暑假总量','建议每周量','建议每次量','完成进度','调整记录'],totals.map(t=>{const sessions=Math.max(1,weeks*t.freq),per=Math.ceil(t.total/sessions);return[t.name,`${t.total}${t.unit}`,`约${Math.ceil(t.total/weeks)}${t.unit}`,`约${per}${t.unit}`,'□□□□□□□□□□ 0%','预留最后一周用于补做、复习和弹性调整']}));
+ const reading=tasks.filter(t=>/阅读|书|名著/.test(t.name));if(reading.length)add('阅读进度','书目、进度与输出',['书名/阅读任务','总量','开始日期','完成日期','当前进度','读后输出','推荐指数'],reading.map(t=>[t.name,t.total?`${t.total}${t.unit}`:'自定','','','□□□□□□□□□□ 0%',p.mode==='视觉型'?'思维导图/图文卡片':p.mode==='听觉型'?'口头讲述/录音':'表演/制作/实践','☆☆☆☆☆']));
+ const memory=tasks.filter(t=>/背诵|古诗|单词|课文|记忆/.test(t.name));if(memory.length)add('间隔复习','第1、3、7、14天复习',['记忆任务','初次学习','第1天','第3天','第7天','第14天','熟练度'],memory.map(t=>[t.name,'□','□','□','□','□','☆☆☆☆☆']));
+ const sports=tasks.filter(t=>t.cat==='运动');if(sports.length)add('运动追踪','按周记录',['运动项目','每周目标','周一','周二','周三','周四','周五','周六','周日','体验记录'],sports.map(t=>[t.name,`${t.freq}次/周`,...'□ □ □ □ □ □ □'.split(' '),'以微喘但能交流为宜；运动用于精力恢复，不只为打卡']));
+ if(screens.value.trim())add('电子产品管理','独立记录与复盘',['项目/设备','家庭约定','周一','周二','周三','周四','周五','周六','周日','复盘'],screens.value.split(/[，,、；;\n]+/).filter(Boolean).map(x=>[x.trim(),'开始前约定结束时间；结束前提前提醒',...'□ □ □ □ □ □ □'.split(' '),'记录是否按约结束、情绪如何、下次怎样调整']));
+ if(coins.checked){const ints=interests.value.split(/[，,、；;\n]+/).filter(Boolean);add('自律金兑换','奖励主动性与坚持',['赚取项目','金币','设计说明'],[['主动开始一个计划任务','2金币','奖励主动性，不只奖励结果'],['完成后主动复述或反思','2金币','检索练习巩固学习'],['坚持一周并自己调整计划','5金币','培养自主感与问题解决能力'],['主动承担家庭责任','2金币','具体描述贡献，不用人格评价']]);add('兴趣兑换菜单','按年龄与兴趣匹配',['兑换内容','金币消耗','限制与层级'],(ints.length?ints:['选择一次亲子活动','选择一本喜欢的书','决定一次家庭游戏']).map((x,i)=>[x.trim()+(/书|阅读/.test(x)?'相关新书/共读时间':'专属体验或材料'),`${[5,10,20][i%3]}金币`,i%3===0?'即时小奖励':i%3===1?'周度奖励':'长期储蓄目标']))}
+ return {name,p,tasks,rows,sheets:out}}
+function previewSheet(index){const s=workbook.sheets[index];if(!s)return;previewTitle.textContent=s.name+'预览';previewHead.innerHTML='<tr>'+s.heads.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>';schedule.innerHTML=s.rows.map(r=>'<tr>'+r.map(v=>`<td>${esc(v||'')}</td>`).join('')+'</tr>').join('');document.querySelectorAll('.sheet-chip').forEach((x,i)=>x.classList.toggle('active',i===index))}
+function buildSummary(){const a=answers(),tasks=readTasks(),name=childName.value.trim()||'未填写';const labels=[['早起鸟型','晚起型','慢热型'],['短时专注','标准专注','长时心流'],['视觉型','听觉型','动觉型'],['观察-视觉','表达-听觉','小动作-动觉'],['外部认可驱动','自我成就驱动','社交分享驱动'],['自主掌控','体验预期','同伴同行'],['情绪外显-需安慰','情绪外冲-需认同','问题解决-需放手'],['灵活度低','需要引导','灵活度高']];const taskLines=tasks.map((t,i)=>`${i+1}. [${t.cat}] ${t.name}；频率：每周${t.freq}次；任务总量：${t.total?`${t.total}${t.unit||'（单位未填写）'}`:'未设置/不适用'}`).join('\n');return `【孩子暑假个性化计划资料汇总】
+
+一、基本信息
+孩子姓名/昵称：${name}
+年龄：${age.value||'未填写'}岁
+暑假时间：${startDate.value} 至 ${endDate.value}
+通常起床时间：${wakeTime.value||'未填写'}
+通常睡觉时间：${sleepTime.value||'未填写'}
+兴趣爱好：${interests.value.trim()||'未填写'}
+电子产品与项目：${screens.value.trim()||'未填写（无需生成电子产品管理表）'}
+是否启用自律金：${coins.checked?'是，请按年龄、兴趣和任务自动生成规则':'否'}
+
+二、孩子特性问卷原始答案
+${QUESTIONS.map((q,i)=>`Q${i+1}：${q[0]}\n选择：${'ABC'[a[i]]}. ${q[1][a[i]]}\n标签：${labels[i][a[i]]}`).join('\n\n')}
+
+三、暑假事项清单
+${taskLines||'未填写'}
+
+四、固定安排与特别说明
+${notes.value.trim()||'无'}`}
+generate.onclick=e=>{e.preventDefault();if(!startDate.value||!endDate.value||new Date(endDate.value)<new Date(startDate.value)){alert('请填写有效的暑假起止日期。');return}if(!readTasks().length){alert('请至少添加一项暑假事项。');return}outputText.value=buildSummary();copyStatus.textContent='资料已生成。请复制全部文本并发送给计划制定者。';show(['resultCard'],3)};
+copyText.onclick=async()=>{try{await navigator.clipboard.writeText(outputText.value)}catch{outputText.select();document.execCommand('copy')}copyStatus.textContent='✓ 已复制全部文本，可以直接发送了。'};
+downloadText.onclick=async()=>{const filename=`${childName.value.trim()||'孩子'}_暑假计划资料汇总.txt`,content='\ufeff'+outputText.value;try{if(window.showSaveFilePicker){const handle=await showSaveFilePicker({suggestedName:filename,types:[{description:'文本文件',accept:{'text/plain':['.txt']}}]}),writer=await handle.createWritable();await writer.write(content);await writer.close();copyStatus.textContent='✓ 文本已保存。';return}const blob=new Blob([content],{type:'text/plain;charset=utf-8'});if(navigator.msSaveBlob){navigator.msSaveBlob(blob,filename);return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.style.display='none';a.href=url;a.download=filename;a.target='_blank';document.body.appendChild(a);a.dispatchEvent(new MouseEvent('click',{view:window,bubbles:true,cancelable:true}));setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},5000);copyStatus.textContent='✓ 下载已触发，请查看浏览器下载记录。'}catch(err){if(err.name==='AbortError'){copyStatus.textContent='已取消保存。';return}outputText.focus();outputText.select();copyStatus.textContent='浏览器未允许保存，文本已选中，请按 Ctrl+C 复制。'}};
+</script>
+</body>
+</html>
